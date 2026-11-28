@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo Interligado</title>
+<meta name="theme-color" content="#f2a3b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudo Bíblico">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, devocional, de estudo — pouco ruído, muito ar.
+   IDEA: as referências em cadeia na margem de uma Bíblia de estudo; cada trilha é uma corrente de elos.
+   PICTURE: a própria corrente — nós dourados ligados por um fio, que se preenchem conforme a leitura.
+   COLOUR and TYPE: rosa em toda a página, como a capa da Bíblia; tinta vinho e rosa forte de destaque; Cinzel nas referências (como o título da capa), Nunito Sans no texto.
+   LAYOUT: coluna única de leitura (760px), faixa de capa com moldura dupla, navegação fixa no topo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbe1e8,#2a1520);--card:light-dark(#fff3f6,#3a1d2b);
+--rose:light-dark(#f2a3b8,#6e2c47);--rose2:light-dark(#f8c9d6,#4d2235);
+--ink:light-dark(#4a1830,#fde6ee);--mut:light-dark(#8a4d67,#e3abc2);
+--gold:light-dark(#c2457b,#f590b8);--line:light-dark(#f2bfcd,#5a2a3e);
+--wine:light-dark(#a82a5c,#ff9fc4);--on:light-dark(#fff,#2a1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.cover{background:var(--rose);padding:22px max(4vw,14px) 20px}
+.frame{max-width:760px;margin:0 auto;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;padding:18px 14px 16px;text-align:center}
+.frame small{display:block;font:600 13px "Cinzel",serif;color:var(--ink);opacity:.8}
+.frame h1{font:700 clamp(28px,7vw,44px)/1.05 "Cinzel",serif;margin:6px 0 4px;text-wrap:balance}
+.frame p{margin:0;font-size:14.5px;color:var(--ink);opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:760px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px;color:var(--mut)}
+nav a.on{background:var(--rose2);color:var(--ink)}
+#sync{max-width:760px;margin:0 auto;padding:6px 16px 0;font-size:13px;color:var(--mut)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+h2{font:700 24px/1.15 "Cinzel",serif;margin:26px 0 12px}
+h3{font-size:18px;line-height:1.3;margin:6px 0 4px}
+.mut{color:var(--mut)}.empty{padding:16px 0}
+.cont{display:block;text-decoration:none;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:18px}
+.cont .lbl,.tcard .lbl{display:block;font-size:13px;font-weight:700;color:var(--gold)}
+.cont .ct{display:block;font:700 24px/1.15 "Cinzel",serif;margin:4px 0}
+.cont .cref{display:block;color:var(--wine);font-weight:700}
+.cont p{margin:6px 0 0}
+.sum{margin:10px 2px 0;font-size:14px;color:var(--mut)}
+.search{display:block;margin-top:18px}
+.search span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+input,textarea{font:16px/1.45 "Nunito Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:96px;resize:vertical;margin-top:10px;background:var(--bg)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+#res a{display:block;padding:10px 12px;border-bottom:1px solid var(--line);text-decoration:none}
+#res a b{color:var(--wine);font-family:"Cinzel",serif}
+#res small{display:block;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.tcard .tt{display:block;font:700 19px/1.2 "Cinzel",serif}
+.tcard .td{display:block;font-size:14.5px;color:var(--mut);margin-top:4px}
+.tn{display:block;font-size:13px;font-weight:700;color:var(--gold);margin-top:8px}
+.dots{display:flex;align-items:center;margin-top:8px}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);flex:none;transition:background .3s}
+.dots i.f{background:var(--gold)}
+.dots b{flex:1 1 4px;max-width:24px;height:2px;background:var(--gold);opacity:.35}
+.back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font-weight:700;color:var(--mut)}
+.th h2{margin-top:6px}.th p{margin:0;color:var(--mut)}
+ol.chain{list-style:none;padding:0;margin:22px 0 0;position:relative}
+ol.chain::before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:var(--gold);opacity:.45}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;margin-bottom:14px}
+.node{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);color:var(--gold);font:700 15px "Cinzel",serif;cursor:pointer;position:relative;z-index:1;margin-top:10px;transition:background .3s,color .3s}
+.step.ok .node{background:var(--gold);color:var(--on)}
+.card,.pair-c,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.step.ok .card{border-color:var(--gold)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.ref{font:700 21px/1.15 "Cinzel",serif;color:var(--wine)}
+.tag{font-size:12.5px;color:var(--mut)}
+.card p,.pair p{margin:4px 0 0}
+.also{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.also a{display:inline-block;margin:6px 6px 0 0;padding:7px 11px;border-radius:99px;background:var(--rose2);color:var(--ink);text-decoration:none;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:var(--on);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.ghost{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 14.5px "Nunito Sans",sans-serif;cursor:pointer}
+.ghost:disabled{opacity:.4}
+.danger{color:var(--wine);margin-top:22px}
+.qs{margin-top:22px;padding:16px;border-radius:14px;background:var(--rose2)}
+.qs h3{margin-top:0}.qs ul{margin:0;padding-left:20px}.qs li{margin:6px 0}
+.next{margin-top:16px}
+.pair-c{margin-top:14px}.pair-c.ok{border-color:var(--gold)}
+.pair-c h3{margin:0 0 8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:10px;align-items:start}
+.arrow{color:var(--gold);font-size:22px;text-align:center;padding-top:2px}
+.row{display:flex;gap:8px;margin:16px 0}
+.addf{margin-top:24px;display:grid;gap:8px}.addf textarea{margin:0}
+.box{margin-top:22px}.box h3{margin-top:16px}.box h3:first-child{margin-top:0}
+.note{margin-top:12px}.note a{text-decoration:none}
+.note pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
+.msg{margin-left:10px;font-size:14px;color:var(--mut)}
+.prog{margin:16px 0 6px;display:grid;gap:4px}
+.big{font:700 clamp(30px,8vw,44px)/1 "Cinzel",serif;color:var(--wine)}
+.bar{height:8px;border-radius:99px;background:var(--rose2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.caps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cap{min-height:44px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14.5px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.cap.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg .on{background:var(--rose2);border-color:var(--gold)}
+.day{padding:12px 0;border-top:1px solid var(--line)}.day h4{margin:0;font-size:14px;color:var(--mut)}.day .caps{margin-top:8px}
+details.box summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.bk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:4px 0;font-size:14.5px}.bk .bar{margin:0}.num{text-align:right;color:var(--mut);white-space:nowrap}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.arrow{text-align:left;transform:rotate(90deg);width:22px}.row{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="cover"><div class="frame"><small>Bíblia de Estudo King James Atualizada</small><h1>Estudo Interligado</h1><p>A Bíblia inteira, lida por conexões e não em sequência</p></div></header>
+<nav><div class="in"><a href="#plano">Bíblia completa</a><a href="#trilhas">Trilhas</a><a href="#pares">AT e NT</a><a href="#minhas">Minhas trilhas</a><a href="#notas">Anotações</a></div></nav>
+<div id="sync" aria-live="polite"></div>
+<main id="app"></main>
+<script>
+{
+const T=[
+{id:'cordeiro',t:'O Cordeiro de Deus',d:'Do primeiro sacrifício no Éden ao Cordeiro no trono: como toda a Bíblia prepara a cruz.',s:[
+['Gn 3:21','Peles no Éden','Para cobrir Adão e Eva, um animal morre: o primeiro sinal de que o pecado custa uma vida.'],
+['Gn 22:1-14','Deus proverá','Abraão sobe o monte com o filho; Deus mesmo providencia o substituto no lugar de Isaque.'],
+['Êx 12:1-13','A Páscoa','O sangue do cordeiro nas portas livra as casas do juízo. Salvação por um substituto sem defeito.'],
+['Lv 16:1-22','O Dia da Expiação','Um animal é sacrificado e outro leva os pecados para longe: perdão e remoção da culpa, uma vez por ano.'],
+['Is 53:4-7','O Servo como cordeiro','O profeta descreve alguém que sofre calado, ferido pelas transgressões de outros.'],
+['Jo 1:29','Eis o Cordeiro','João Batista aponta para Jesus e junta tudo o que veio antes em uma pessoa.'],
+['1Co 5:7','Cristo, nossa Páscoa','Paulo lê Êxodo 12 à luz da cruz: o cordeiro pascal era figura de Cristo.'],
+['Hb 9:11-14,22','Uma vez por todas','O sacrifício de Cristo cumpre e encerra o sistema de Levítico 16.'],
+['Ap 5:6-12','O Cordeiro no trono','O cordeiro que foi morto agora reina e é adorado por gente de todas as nações.']],
+q:['O que cada sacrifício acrescenta ao anterior?','Por que o Novo Testamento volta tanto à imagem do cordeiro?']},
+{id:'messias',t:'O Messias prometido',d:'Promessas espalhadas pelo Antigo Testamento e o momento em que se cumprem nos Evangelhos.',s:[
+['Gn 3:15','A primeira promessa','Logo após a queda, Deus anuncia um descendente da mulher que vencerá a serpente.'],
+['Gn 49:10','O cetro de Judá','Jacó profetiza que a realeza virá da tribo de Judá até que chegue aquele a quem pertence.'],
+['Dt 18:15-18','Um profeta como Moisés','Deus promete levantar um profeta a quem o povo deverá ouvir.'],
+['2Sm 7:12-16','O trono de Davi','Um descendente de Davi terá um reino que não terá fim.'],
+['Is 7:14','O sinal da virgem','O nascimento de um menino chamado Emanuel, Deus conosco.'],
+['Is 9:6-7','O menino que reina','Os títulos do menino mostram que ele é mais que um rei humano.'],
+['Mq 5:2','Belém','O governante de Israel virá de uma cidade pequena de Judá.'],
+['Mt 1:22-23','Cumprimento: Emanuel','Mateus liga o nascimento de Jesus diretamente a Isaías 7:14.'],
+['Mt 2:4-6','Cumprimento: Belém','Os sacerdotes respondem a Herodes citando Miqueias 5:2.'],
+['Lc 24:25-27,44','A chave de leitura','Jesus explica que a Lei, os Profetas e os Salmos falam dele. É o fundamento deste estudo interligado.']],
+q:['Que detalhe novo cada promessa revela sobre o Messias?','Como Lucas 24 muda a forma de ler o Antigo Testamento?']},
+{id:'alianca',t:'As alianças',d:'O fio que amarra a história bíblica: Deus se compromete com o seu povo, de Noé à nova aliança.',s:[
+['Gn 9:8-17','Noé e o arco-íris','Deus se compromete com toda a criação e dá um sinal visível da promessa.'],
+['Gn 12:1-3','O chamado de Abraão','Uma família é escolhida para que, por meio dela, todas as nações sejam abençoadas.'],
+['Gn 15:1-6','Abraão creu','A promessa é recebida pela fé, e isso lhe é contado como justiça.'],
+['Êx 24:3-8','O sangue da aliança','No Sinai, o povo se compromete com a Lei e a aliança é selada com sangue.'],
+['2Sm 7:12-16','A aliança com Davi','A promessa ganha forma de reino: um filho de Davi reinará para sempre.'],
+['Jr 31:31-34','A nova aliança','Deus promete escrever a Lei no coração e perdoar de vez os pecados.'],
+['Lc 22:19-20','A nova aliança no sangue','Na Ceia, Jesus anuncia que a promessa de Jeremias se cumpre nele.'],
+['Hb 8:6-13','Uma aliança superior','Hebreus cita Jeremias 31 inteiro para mostrar que a antiga aliança foi superada.'],
+['Gl 3:7-9,29','Filhos de Abraão','Quem crê em Cristo entra na família da promessa feita em Gênesis 12.']],
+q:['O que permanece igual em todas as alianças? O que muda?','Por que a nova aliança precisava ser escrita no coração?']},
+{id:'fe',t:'Fé',d:'O que é crer, segundo a própria Bíblia, seguindo uma frase que atravessa os dois Testamentos.',s:[
+['Gn 15:6','O ponto de partida','Abraão confia na promessa e é declarado justo, antes de qualquer lei.'],
+['Hc 2:4','O justo viverá pela fé','Em meio à crise, o profeta aprende a confiar em Deus enquanto espera.'],
+['Rm 1:16-17','Paulo cita Habacuque','A frase de Habacuque vira o centro do evangelho.'],
+['Rm 4:1-5,18-22','Abraão, o modelo','Paulo volta a Gênesis 15 para mostrar que a justiça vem pela fé, não pelas obras.'],
+['Hb 11:1-6','Definição de fé','Hebreus explica o que é fé e por que sem ela não é possível agradar a Deus.'],
+['Hb 11:8-19','A fé de Abraão posta à prova','Ligação com Gênesis 22: Abraão confiou que Deus poderia até ressuscitar Isaque.'],
+['Tg 2:14-26','Fé que age','Tiago usa o mesmo Abraão para mostrar que a fé verdadeira produz obras.'],
+['Ef 2:8-10','Salvos pela graça, por meio da fé','Fé e obras no lugar certo: a salvação é presente, e as boas obras vêm depois.'],
+['Hb 12:1-2','Olhando para Jesus','Depois da galeria de heróis, o foco final é Jesus, autor e consumador da fé.']],
+q:['Paulo e Tiago se contradizem ou se completam?','Como Habacuque viveu a fé antes de ver a resposta?']},
+{id:'graca',t:'Graça e salvação',d:'Favor que não se merece: da arca de Noé à carta a Tito.',s:[
+['Gn 6:8','Noé achou graça','A primeira vez que a palavra graça aparece: favor de Deus em meio ao juízo.'],
+['Sl 51:1-12','O pedido de Davi','Depois do pecado com Bate-Seba, Davi não se justifica: pede misericórdia e um coração limpo.'],
+['Is 1:18','Brancos como a neve','Deus convida o povo culpado a ser purificado.'],
+['Rm 3:21-26','Justificados gratuitamente','Todos pecaram, e a justiça de Deus vem por meio da fé em Cristo.'],
+['Rm 5:1-11','Paz com Deus','Deus mostra seu amor ao entregar Cristo quando ainda éramos pecadores.'],
+['Rm 6:23','Salário e presente','O contraste em uma frase: a morte é o que se ganha; a vida eterna é o que se recebe de graça.'],
+['Ef 2:1-10','De mortos a vivos','O antes e o depois da graça na vida de quem crê.'],
+['Tt 2:11-14','A graça que ensina','A graça não só salva, mas educa para uma vida nova.'],
+['Tt 3:4-7','Bondade e amor','Salvos não por obras de justiça, mas pela misericórdia e pela renovação do Espírito.']],
+q:['O que o Salmo 51 ensina sobre como receber a graça?','Por que a graça não é licença para continuar pecando (Tito 2)?']},
+{id:'espirito',t:'O Espírito Santo',d:'Da criação ao Pentecostes: a promessa do Espírito e o que ele faz em quem crê.',s:[
+['Gn 1:2','Na criação','O Espírito de Deus já está presente e ativo no princípio.'],
+['Ez 36:25-27','Um coração novo','Deus promete pôr o seu Espírito dentro do povo para que ele viva de modo novo.'],
+['Jl 2:28-29','Sobre toda carne','O Espírito será derramado sobre todos, sem distinção de idade, sexo ou posição.'],
+['Jo 14:16-17,26','O Consolador','Jesus promete outro que ficará com os discípulos para sempre e os ensinará.'],
+['Jo 16:7-14','A obra do Espírito','Ele convence do pecado e guia em toda a verdade.'],
+['At 2:1-4,14-18','Pentecostes','Pedro explica o que acontece citando Joel 2: a promessa chegou.'],
+['Rm 8:9-16,26-27','Viver no Espírito','O Espírito dá vida, testifica que somos filhos e intercede por nós.'],
+['Gl 5:16-25','O fruto do Espírito','O caráter que o Espírito produz, em contraste com as obras da carne.'],
+['1Co 12:4-11','Os dons','Dons variados, um mesmo Espírito, para o bem de todos.']],
+q:['Como Ezequiel 36 e Atos 2 se completam?','Que parte do fruto do Espírito você mais precisa hoje?']},
+{id:'habitacao',t:'Deus habitando com o seu povo',d:'Do jardim ao tabernáculo, do templo a Cristo, da Igreja à nova Jerusalém.',s:[
+['Gn 3:8','No jardim','Deus andava com o homem; o pecado traz a primeira separação.'],
+['Êx 25:8-9','Façam-me um santuário','Deus pede um lugar para habitar no meio do povo.'],
+['Êx 40:34-38','A glória enche o tabernáculo','A nuvem cobre a tenda: Deus está presente no acampamento.'],
+['1Rs 8:10-13,27','O templo de Salomão','A glória enche o templo, mas Salomão reconhece que nem os céus podem conter a Deus.'],
+['Ez 10:18-19','A glória se retira','Por causa da idolatria, a glória deixa o templo.'],
+['Jo 1:14','O Verbo habitou entre nós','A palavra usada lembra o tabernáculo: em Jesus, Deus volta a morar no meio do povo.'],
+['Jo 2:19-21','O templo do seu corpo','Jesus apresenta a si mesmo como o verdadeiro templo.'],
+['Mt 27:50-51','O véu rasgado','Na morte de Jesus, a cortina que separava o Santo dos Santos se rasga.'],
+['Hb 10:19-22','Novo e vivo caminho','Agora é possível entrar com confiança na presença de Deus.'],
+['1Co 6:19-20','Vocês são templo','O Espírito habita em quem crê.'],
+['Ap 21:1-4,22','O fim da história','Deus mora com o seu povo para sempre e não há mais necessidade de templo.']],
+q:['O que o véu rasgado significa à luz de Levítico 16?','Como 1 Coríntios 6 muda a forma de ver o próprio corpo?']},
+{id:'reino',t:'O Reino de Deus',d:'O reino anunciado pelos profetas, inaugurado por Jesus e consumado no fim.',s:[
+['Dn 2:44','Um reino que não será destruído','Deus levantará um reino que substituirá todos os impérios humanos.'],
+['Dn 7:13-14','O Filho do Homem','Alguém recebe domínio eterno. Jesus usará esse título para si.'],
+['Is 11:1-10','O rebento de Jessé','O rei vindo de Davi traz justiça e paz até à natureza.'],
+['Mc 1:14-15','O reino está próximo','A primeira mensagem de Jesus: arrependam-se e creiam.'],
+['Mt 6:9-10,33','Venha o teu reino','Na oração e na prioridade da vida, o reino vem em primeiro lugar.'],
+['Mt 13:31-33','Mostarda e fermento','O reino começa pequeno e cresce de forma silenciosa.'],
+['Lc 17:20-21','Entre vós','O reino não vem com sinais visíveis; já está presente em Jesus.'],
+['Jo 18:36','Não é deste mundo','Diante de Pilatos, Jesus mostra que seu reino tem outra origem.'],
+['Ap 11:15','O reino consumado','Os reinos do mundo passam a ser do Senhor e do seu Cristo.']],
+q:['Em que sentido o reino já chegou e em que sentido ainda vai chegar?','Como Daniel 7 ajuda a entender o título Filho do Homem nos Evangelhos?']},
+{id:'ressurreicao',t:'Ressurreição e esperança',d:'A esperança que já aparece em Jó e nos Salmos e explode no túmulo vazio.',s:[
+['Jó 19:25-27','Eu sei que o meu Redentor vive','No auge do sofrimento, Jó espera ver a Deus depois da morte.'],
+['Sl 16:9-11','Não me deixarás na morte','Davi confia que Deus não abandonará o seu santo à corrupção.'],
+['Is 26:19','Os mortos viverão','A promessa de que os mortos do povo de Deus se levantarão.'],
+['Dn 12:2','Despertarão','A ressurreição de muitos, uns para a vida eterna.'],
+['Jo 11:23-26','Eu sou a ressurreição','Diante do túmulo de Lázaro, Jesus se apresenta como a própria vida.'],
+['Mt 28:1-10','O túmulo vazio','A promessa se cumpre: Jesus ressuscitou.'],
+['At 2:24-32','Pedro cita o Salmo 16','O salmo de Davi falava da ressurreição de Cristo.'],
+['1Co 15:3-8,20-26','Primícias','A ressurreição de Cristo é a primeira da colheita; a nossa virá depois.'],
+['1Co 15:51-57','A morte foi vencida','O corpo será transformado, e a morte perde o seu aguilhão.'],
+['1Ts 4:13-18','Consolo para quem perdeu alguém','Não entristecer como quem não tem esperança.']],
+q:['Como Atos 2 lê o Salmo 16? O que isso ensina sobre os Salmos?','Que diferença a ressurreição faz no luto?']},
+{id:'perdao',t:'Perdão e restauração',d:'Como Deus perdoa e como quem foi perdoado aprende a perdoar.',s:[
+['Gn 50:15-21','José perdoa os irmãos','O mal que fizeram, Deus transformou em bem.'],
+['Sl 32:1-5','Feliz o perdoado','Esconder o pecado pesa; confessá-lo traz alívio.'],
+['Sl 103:8-14','Tão longe quanto o oriente','Deus não trata conforme os nossos pecados.'],
+['Is 43:25','Não me lembrarei','Deus apaga as transgressões por amor de si mesmo.'],
+['Jn 4:1-2','Jonas e a misericórdia','O profeta se irrita justamente porque Deus perdoa os inimigos.'],
+['Mt 18:21-35','O servo que não perdoou','Quem recebeu um perdão enorme deve perdoar o pouco.'],
+['Lc 15:11-32','O filho pródigo','O pai corre ao encontro do filho; o irmão mais velho não entende.'],
+['Jo 21:15-19','Pedro restaurado','Depois de negar três vezes, Pedro é restaurado com três perguntas.'],
+['1Jo 1:8-9','Confessar','Deus é fiel e justo para perdoar quem confessa.']],
+q:['Você se parece mais com Jonas ou com o irmão mais velho? Por quê?','Como José conseguiu perdoar (Gênesis 50:20)?']},
+{id:'oracao',t:'Oração',d:'Gente real orando: intercessão, angústia, ousadia e perseverança.',s:[
+['Gn 18:22-33','Abraão intercede','Abraão negocia com Deus em favor de Sodoma.'],
+['Êx 32:11-14','Moisés se coloca na brecha','Moisés apela às promessas de Deus para pedir pelo povo.'],
+['1Sm 1:9-18','A oração de Ana','Uma mulher derrama a alma diante de Deus em silêncio.'],
+['1Rs 18:36-39','Elias no Carmelo','Uma oração curta e a resposta com fogo.'],
+['Dn 6:10','Daniel mantém o costume','Mesmo sob ameaça, Daniel não muda a sua rotina de oração.'],
+['Mt 6:5-13','Jesus ensina a orar','O modelo do Pai Nosso e o alerta contra a oração de aparência.'],
+['Lc 18:1-8','A viúva persistente','Orar sempre e não desanimar.'],
+['Jo 17','A oração de Jesus','Jesus ora pelos discípulos e por todos os que viriam a crer.'],
+['Tg 5:13-18','Elias, um homem como nós','Tiago volta a 1 Reis para mostrar o poder da oração do justo.']],
+q:['O que essas orações têm em comum?','Como Abraão e Moisés usam as promessas de Deus na oração?']},
+{id:'paz',t:'Medo, ansiedade e paz',d:'Textos para dias difíceis, lidos em conjunto.',s:[
+['Js 1:9','Não temas','Deus ordena coragem porque promete estar presente.'],
+['Sl 23','O Senhor é o meu pastor','Até no vale escuro não há o que temer.'],
+['Sl 46:1-3,10','Refúgio e fortaleza','Mesmo que a terra trema, aquietai-vos e sabei que ele é Deus.'],
+['Is 26:3','Paz perfeita','Paz para quem mantém a mente firme em Deus.'],
+['Is 41:10','Eu te sustento','Deus promete fortalecer e segurar com a sua mão.'],
+['Mc 4:35-41','A tempestade','Jesus dorme no barco e acalma o mar com uma palavra.'],
+['Mt 6:25-34','Não andeis ansiosos','As aves e os lírios mostram o cuidado do Pai.'],
+['Jo 14:27','A minha paz vos dou','Uma paz diferente da que o mundo oferece.'],
+['Fp 4:6-8','Oração em vez de ansiedade','Levar tudo a Deus e guardar a mente no que é bom.'],
+['1Pe 5:6-7','Lançai sobre ele','Entregar a ansiedade porque ele cuida de nós.']],
+q:['Qual destas promessas fala mais à sua situação hoje?','Como Filipenses 4 transforma a ansiedade em oração?']},
+{id:'lei',t:'Lei e graça',d:'Para que serve a Lei e como ela se relaciona com Cristo.',s:[
+['Êx 20:1-17','Os Dez Mandamentos','A Lei é dada a um povo já liberto do Egito.'],
+['Dt 6:4-9','Amar a Deus','O grande mandamento e o ensino em casa.'],
+['Jr 31:33','A Lei no coração','O problema não era a Lei, mas o coração.'],
+['Mt 5:17-20','Não vim abolir','Jesus veio cumprir a Lei.'],
+['Mt 22:36-40','Os dois mandamentos','Jesus junta Deuteronômio 6:5 e Levítico 19:18.'],
+['Rm 7:7-12','A Lei revela o pecado','A Lei é santa, mas mostra o que há de errado em nós.'],
+['Gl 3:10-14,23-25','O aio','A Lei conduz até Cristo, como um tutor.'],
+['Rm 8:1-4','Nenhuma condenação','O que a Lei não podia fazer, Deus fez em Cristo.'],
+['Rm 13:8-10','O amor cumpre a Lei','Toda a Lei se resume no amor ao próximo.']],
+q:['Por que a Lei foi dada depois da libertação, e não antes?','O que significa Cristo ter cumprido a Lei?']},
+{id:'agua',t:'Água viva',d:'A sede humana e a água que só Deus dá.',s:[
+['Êx 17:1-7','Água da rocha','No deserto, a rocha ferida dá água ao povo.'],
+['Sl 42:1-2','Como a corça','A alma tem sede de Deus.'],
+['Jr 2:13','Cisternas rotas','O povo trocou a fonte por cisternas que não retêm água.'],
+['Is 55:1','Vinde às águas','Um convite para beber de graça.'],
+['Ez 47:1-12','O rio do templo','Água que sai do templo e dá vida por onde passa.'],
+['Jo 4:10-14','A samaritana','Jesus oferece água que mata a sede para sempre.'],
+['Jo 7:37-39','Rios de água viva','A água é o Espírito que seria dado.'],
+['1Co 10:1-4','A rocha era Cristo','Paulo relê Êxodo 17 e aponta para Cristo.'],
+['Ap 22:1-2,17','O rio da vida','Ezequiel 47 se cumpre na nova Jerusalém; o convite final é: venha e beba.']],
+q:['Quais são as cisternas rotas da sua vida?','Como Ezequiel 47 e Apocalipse 22 se encaixam?']},
+{id:'pao',t:'Pão da vida',d:'Do maná no deserto à mesa do Senhor.',s:[
+['Êx 16:4,14-21','O maná','Pão do céu a cada dia, sem poder acumular.'],
+['Dt 8:3','Não só de pão','O maná ensinava a depender da palavra de Deus.'],
+['Mt 4:1-4','A tentação','Jesus responde ao diabo citando Deuteronômio 8:3.'],
+['Jo 6:30-35,48-51','Eu sou o pão da vida','Jesus se apresenta como o verdadeiro maná.'],
+['Lc 22:19','Isto é o meu corpo','O pão da Ceia aponta para a entrega de Jesus.'],
+['1Co 11:23-26','A Ceia do Senhor','Comer e anunciar a morte do Senhor até que ele volte.'],
+['Ap 2:17','O maná escondido','Uma promessa para quem vencer.']],
+q:['O que o maná diário ensina sobre depender de Deus?','Por que Jesus usou Deuteronômio para vencer a tentação?']},
+{id:'pastor',t:'O Bom Pastor',d:'Deus como pastor do povo e Jesus como o pastor prometido.',s:[
+['Sl 23','O Senhor é o meu pastor','O cuidado pessoal de Deus em toda a jornada.'],
+['Is 40:11','Leva os cordeiros no colo','O pastor que cuida dos mais frágeis.'],
+['Ez 34:11-16,23','Eu mesmo buscarei as ovelhas','Contra os maus líderes, Deus promete pastorear pessoalmente, por meio de um filho de Davi.'],
+['Zc 13:7','Fere o pastor','O pastor será ferido e as ovelhas, dispersas.'],
+['Mt 26:31','Jesus cita Zacarias','Na noite da prisão, Jesus aplica Zacarias 13:7 a si mesmo.'],
+['Jo 10:1-18','Eu sou o bom pastor','O pastor que dá a vida pelas ovelhas: cumprimento de Ezequiel 34.'],
+['Lc 15:3-7','A ovelha perdida','O pastor que deixa as noventa e nove.'],
+['1Pe 2:25','O Pastor das almas','Antes desgarrados, agora voltamos ao pastor.'],
+['Ap 7:17','O Cordeiro que pastoreia','O Cordeiro será o pastor e levará às fontes da vida.']],
+q:['Por que Jesus diz que é o bom pastor depois de Ezequiel 34?','O que Apocalipse 7:17 revela ao juntar cordeiro e pastor?']}
+];
+const P=[
+['Gn 1:1-3','No princípio Deus cria pela palavra; a luz vem antes de tudo.','Jo 1:1-5','O Verbo estava no princípio; nele está a luz.','A criação e o Verbo'],
+['Gn 3:1-19','Por um homem entra o pecado e a morte.','Rm 5:12-19','Por um homem, Cristo, vem a justiça e a vida.','Adão e Cristo'],
+['Gn 14:18-20','Melquisedeque, rei e sacerdote, abençoa Abraão.','Hb 7:1-3','Melquisedeque é figura do sacerdócio eterno de Cristo.','O sacerdote-rei'],
+['Gn 22:1-14','Abraão oferece o filho e Deus provê o cordeiro.','Hb 11:17-19','Abraão creu que Deus poderia ressuscitar Isaque.','O filho oferecido'],
+['Gn 28:10-17','A escada de Jacó liga o céu e a terra.','Jo 1:51','Jesus é a escada: os anjos sobem e descem sobre o Filho do Homem.','A escada'],
+['Êx 12:1-13','O cordeiro pascal livra do juízo.','1Co 5:7','Cristo, nossa Páscoa, foi sacrificado.','A Páscoa'],
+['Êx 16:4,14-21','O maná desce do céu.','Jo 6:30-35','Jesus é o verdadeiro pão do céu.','O pão do céu'],
+['Êx 17:1-7','A rocha ferida dá água.','1Co 10:1-4','A rocha era Cristo.','A rocha'],
+['Lv 16:1-22','O sumo sacerdote entra uma vez por ano com sangue.','Hb 9:11-14','Cristo entra uma vez por todas com o próprio sangue.','A expiação'],
+['Nm 21:4-9','Quem olha para a serpente de bronze vive.','Jo 3:14-15','Quem crê no Filho levantado tem vida eterna.','A serpente levantada'],
+['Dt 8:3','Não só de pão viverá o homem.','Mt 4:1-4','Jesus vence a tentação com esse texto.','A palavra que sustenta'],
+['Sl 22:1,16-18','Abandono, mãos traspassadas, vestes repartidas.','Mt 27:35,46','O salmo acontece literalmente na cruz.','O salmo da cruz'],
+['Sl 110:1','O Senhor diz ao meu Senhor: assenta-te à minha direita.','Mt 22:41-45','Jesus usa o salmo para mostrar que o Messias é maior que Davi.','O Senhor de Davi'],
+['Sl 118:22','A pedra rejeitada se torna a principal.','Mt 21:42','Jesus aplica o salmo à sua própria rejeição.','A pedra angular'],
+['Is 40:3','Uma voz prepara o caminho no deserto.','Mc 1:2-4','João Batista é essa voz.','O precursor'],
+['Is 53','O Servo sofredor leva os pecados.','At 8:26-35','Filipe explica ao eunuco que o texto fala de Jesus.','O Servo'],
+['Is 61:1-2','O ungido traz boas novas aos pobres.','Lc 4:16-21','Jesus lê o texto e diz: hoje se cumpriu.','O ungido'],
+['Jr 31:31-34','A nova aliança escrita no coração.','Hb 8:8-12','Cumprida em Cristo, o mediador.','A nova aliança'],
+['Jl 2:28-29','O Espírito derramado sobre todos.','At 2:16-18','Pedro: isto é o que foi dito por Joel.','O Espírito'],
+['Jn 1:17','Três dias no ventre do peixe.','Mt 12:40','Três dias no coração da terra.','O sinal de Jonas'],
+['Mq 5:2','O governante virá de Belém.','Mt 2:4-6','Jesus nasce em Belém.','Belém'],
+['Hc 2:4','O justo viverá pela fé.','Rm 1:16-17','O centro do evangelho.','Viver pela fé'],
+['Zc 9:9','O rei vem montado num jumentinho.','Mt 21:1-5','A entrada de Jesus em Jerusalém.','O rei humilde'],
+['Ml 3:1; 4:5','O mensageiro e Elias virão antes do dia do Senhor.','Mt 11:10-14','Jesus identifica João Batista como esse mensageiro.','O mensageiro']
+];
+const NM={},BOOKS=[];'Gn:Gênesis:50|Êx:Êxodo:40|Lv:Levítico:27|Nm:Números:36|Dt:Deuteronômio:34|Js:Josué:24|Jz:Juízes:21|Rt:Rute:4|1Sm:1 Samuel:31|2Sm:2 Samuel:24|1Rs:1 Reis:22|2Rs:2 Reis:25|1Cr:1 Crônicas:29|2Cr:2 Crônicas:36|Ed:Esdras:10|Ne:Neemias:13|Et:Ester:10|Jó:Jó:42|Sl:Salmos:150|Pv:Provérbios:31|Ec:Eclesiastes:12|Ct:Cantares:8|Is:Isaías:66|Jr:Jeremias:52|Lm:Lamentações:5|Ez:Ezequiel:48|Dn:Daniel:12|Os:Oseias:14|Jl:Joel:3|Am:Amós:9|Ob:Obadias:1|Jn:Jonas:4|Mq:Miqueias:7|Na:Naum:3|Hc:Habacuque:3|Sf:Sofonias:3|Ag:Ageu:2|Zc:Zacarias:14|Ml:Malaquias:4|Mt:Mateus:28|Mc:Marcos:16|Lc:Lucas:24|Jo:João:21|At:Atos:28|Rm:Romanos:16|1Co:1 Coríntios:16|2Co:2 Coríntios:13|Gl:Gálatas:6|Ef:Efésios:6|Fp:Filipenses:4|Cl:Colossenses:4|1Ts:1 Tessalonicenses:5|2Ts:2 Tessalonicenses:3|1Tm:1 Timóteo:6|2Tm:2 Timóteo:4|Tt:Tito:3|Fm:Filemom:1|Hb:Hebreus:13|Tg:Tiago:5|1Pe:1 Pedro:5|2Pe:2 Pedro:3|1Jo:1 João:5|2Jo:2 João:1|3Jo:3 João:1|Jd:Judas:1|Ap:Apocalipse:22'.split('|').forEach((x,i)=>{const [a,b,c]=x.split(':');NM[a]=[b,i<39,+c];BOOKS.push(a)});
+const E=[
+{t:'Origens',d:'Gênesis e João começam com as mesmas palavras: no princípio. A criação, a queda e a primeira promessa, lidas ao lado do Verbo que se fez carne.',st:[['Gn 1-11'],['Jo']],p:['Gn 1:1-3 com Jo 1:1-5: palavra, luz e vida','Gn 2:7 com Jo 20:22: Deus sopra vida','Gn 3:15 com Jo 12:31-32: a serpente vencida na cruz']},
+{t:'Jó: o sofrimento do justo',d:'Jó viveu no tempo dos patriarcas. A pergunta do livro (por que o justo sofre?) é retomada em 1 Pedro: o sofrimento prova a fé, e Cristo sofreu primeiro.',st:[['Jó'],['1Pe']],p:['Jó 1–2 com 1Pe 5:8-9: o adversário ronda; resistir firme na fé','Jó 23:10 com 1Pe 1:6-7: provados como o ouro','Jó 42 com Tg 5:11: o fim que o Senhor deu a Jó']},
+{t:'Os patriarcas e a fé',d:'Paulo constrói sua explicação do evangelho em cima de Abraão: a promessa, a fé que justifica e os filhos da promessa.',st:[['Gn 12-50'],['Rm','Gl']],p:['Gn 15:6 com Rm 4:1-5','Gn 16 e 21 com Gl 4:21-31: Agar e Sara','Gn 22 com Rm 8:32: Deus não poupou o próprio Filho','Gn 25:23 com Rm 9:10-13: Jacó e Esaú']},
+{t:'Êxodo: o novo Moisés',d:'Mateus apresenta Jesus como o novo Moisés: escapa de um rei que mata meninos, sai do Egito, passa pelas águas, é provado no deserto e ensina a Lei do alto de um monte.',st:[['Êx'],['Mt']],p:['Êx 1:22 com Mt 2:16: reis que matam meninos','Êx 4:22 e Os 11:1 com Mt 2:15: do Egito chamei o meu filho','Êx 19–20 com Mt 5–7: a Lei dada no monte','Êx 12 com Mt 26:17-29: a Páscoa e a Ceia']},
+{t:'Levítico: sacerdócio e sacrifício',d:'Hebreus é o comentário de Levítico: o sumo sacerdote, os sacrifícios e o santuário apontam para Cristo.',st:[['Lv'],['Hb']],p:['Lv 16 com Hb 9:6-14: o Dia da Expiação','Lv 17:11 com Hb 9:22: sem sangue não há remissão','Lv 8–9 com Hb 7:23-28: sacerdotes que morrem e o Sacerdote que vive para sempre']},
+{t:'Números: o deserto',d:'Paulo usa as quedas de Israel no deserto como aviso direto à igreja de Corinto.',st:[['Nm'],['1Co']],p:['Nm 11 e 25 com 1Co 10:6-8','Nm 21:4-9 com 1Co 10:9 e Jo 3:14','Nm 20:1-13 com 1Co 10:4: a rocha era Cristo','Nm 14 com Hb 3:16-19: não entraram por causa da incredulidade']},
+{t:'Deuteronômio: amar e obedecer',d:'Moisés repete a Lei antes de morrer e insiste no amor. O quarto livro dos Salmos começa com a oração de Moisés e relembra o deserto. As cartas de João resumem: amar a Deus é guardar os seus mandamentos.',st:[['Dt'],['Sl 90-106'],['1Jo','2Jo','3Jo']],p:['Dt 6:4-5 com 1Jo 5:2-3','Sl 90 é a oração de Moisés, o autor de Deuteronômio','Sl 95:7-11 com Hb 3:7-11: hoje, se ouvirdes a sua voz','Sl 105–106 recontam toda a jornada do êxodo']},
+{t:'Josué: a herança',d:'Josué conquista a herança prometida lutando. Efésios fala da herança que temos em Cristo e da luta espiritual, com a armadura de Deus.',st:[['Js'],['Ef']],p:['Js 1:6-9 com Ef 6:10: sede fortes','Js 21:43-45 com Ef 1:11-14: a herança garantida','Js 6 com Hb 11:30-31: Jericó e Raabe pela fé']},
+{t:'Juízes e Rute: o desvio e o redentor',d:'Juízes mostra o ciclo de abandono de Deus; 2 Pedro e Judas alertam a igreja contra o mesmo desvio. Rute, no meio do caos, mostra fidelidade e um resgatador.',st:[['Jz','Rt'],['2Pe','Jd']],p:['Jz 2:10-19 com Jd 3-5: lembrar o que Deus já fez','Jz 21:25 com 2Pe 2:1-3: cada um fazia o que queria','Rt 4 com Mt 1:5: Boaz e Rute na genealogia de Jesus','Rt 3–4: o resgatador (goel) aponta para Cristo']},
+{t:'Samuel e o rei ungido',d:'Lucas abre o seu Evangelho com ecos de 1 Samuel: uma mulher que canta, um menino consagrado que cresce diante de Deus e dos homens, e um rei ungido pelo Espírito.',st:[['1Sm'],['Lc']],p:['1Sm 2:1-10 com Lc 1:46-55: o cântico de Ana e o de Maria','1Sm 2:26 com Lc 2:52: crescer em graça','1Sm 16:13 com Lc 3:22 e 4:18: o ungido recebe o Espírito','1Sm 21:1-6 com Lc 6:1-5: Davi e os pães']},
+{t:'Davi, o rei',d:'A vida de Davi lida junto com os salmos que ele escreveu. Marcos mostra Jesus como o Filho de Davi que sofre antes de reinar.',st:[['2Sm','1Cr'],['Sl 1-41'],['Mc']],p:['2Sm 7:12-16 com Mc 12:35-37','Sl 22 com Mc 15:24,34','Sl 41:9 com Mc 14:18: quem come comigo','2Sm 15:30 com Mc 14:26-32: o rei rejeitado sobe o monte das Oliveiras']},
+{t:'Salomão e a sabedoria',d:'O reino no auge: o templo, a sabedoria e a queda de Salomão. Tiago é o livro de Provérbios do Novo Testamento.',st:[['1Rs 1-11','2Cr 1-9'],['Sl 42-72'],['Pv','Ec','Ct'],['Tg']],p:['1Rs 3:9-12 com Tg 1:5: pedir sabedoria','Pv 3:34 com Tg 4:6: Deus resiste aos soberbos','Pv 10:19 e 18:21 com Tg 3:1-12: o poder da língua','Sl 72: a oração por Salomão aponta para um Rei maior']},
+{t:'O reino dividido',d:'Reis bons e maus, e os primeiros profetas escritores. As cartas a Timóteo e Tito mostram como deve ser a liderança no povo de Deus; Oseias e Filemom falam de receber de volta quem falhou.',st:[['1Rs 12-22','2Rs 1-17','2Cr 10-28'],['Jn','Jl','Am','Os'],['Sl 73-89'],['1Tm','2Tm','Tt','Fm']],p:['Jn 1–2 com Mt 12:39-41: o sinal de Jonas','Os 3 com Fm 10-17: receber de volta','Jl 2:28-32 com At 2:16-21','2Rs 17:7-18 com 1Tm 4:1: o abandono da fé']},
+{t:'Isaías e Ezequias',d:'Isaías é o profeta mais citado no Novo Testamento. Filipenses canta o Servo humilhado e exaltado de Isaías; Colossenses mostra Cristo acima de tudo.',st:[['2Rs 18-20','2Cr 29-32'],['Mq','Is'],['Fp','Cl']],p:['Is 45:23 com Fp 2:10-11: todo joelho se dobrará','Is 52:13–53:12 com Fp 2:6-9: o Servo humilhado e exaltado','Mq 5:2 com Mt 2:6: Belém','2Rs 18–20 traz o mesmo relato de Is 36–39']},
+{t:'A queda de Jerusalém',d:'Jeremias, o profeta das lágrimas, anuncia o juízo e a nova aliança. Em 2 Coríntios, Paulo também ministra entre lágrimas e explica a glória da nova aliança.',st:[['2Rs 21-25','2Cr 33-36'],['Sf','Na','Hc','Jr','Lm','Ob'],['2Co']],p:['Jr 31:31-34 com 2Co 3:3-6: a nova aliança escrita no coração','Jr 9:23-24 com 2Co 10:17: quem se gloria, glorie-se no Senhor','Hc 2:4 com Rm 1:17: o justo viverá pela fé','Lm 3:22-23: as misericórdias se renovam a cada manhã']},
+{t:'O exílio na Babilônia',d:'No exílio, Ezequiel vê a glória de Deus e um templo futuro; Daniel vê os impérios passarem diante do reino eterno. Tessalonicenses fala da volta de Cristo.',st:[['Ez'],['Dn'],['1Ts','2Ts']],p:['Dn 7:13-14 com Mc 14:62: o Filho do Homem nas nuvens','Dn 9:27 e 11:31 com Mt 24:15 e 2Ts 2:3-4','Ez 37 com 1Ts 4:13-17: esperança diante da morte','Ez 36:26-27: o coração novo e o Espírito']},
+{t:'O retorno e a reconstrução',d:'O povo volta, reconstrói o templo e os muros e redescobre a Palavra. Atos mostra outra reconstrução: a igreja edificada pelo Espírito. Os Salmos 120–134 eram cantados pelos peregrinos subindo a Jerusalém.',st:[['Ed','Ag','Et','Ne'],['Sl 107-150'],['At']],p:['Ne 8:1-8 com At 2:42: o povo reunido em torno da Palavra','Ed 3:10-13 com At 2:46-47: louvor no recomeço','Sl 110:1 com At 2:34-36','Sl 118:22 com At 4:11: a pedra rejeitada']},
+{t:'A consumação',d:'Zacarias e Malaquias são as últimas vozes do Antigo Testamento; o Apocalipse retoma as suas imagens e fecha a Bíblia com a nova Jerusalém.',st:[['Zc','Ml'],['Ap']],p:['Zc 4 com Ap 11:4: as duas oliveiras','Zc 12:10 com Jo 19:37 e Ap 1:7: olharão para aquele a quem traspassaram','Ml 4:5 com Mt 11:14: o Elias que havia de vir','Ap 21–22 com Gn 1–3: a árvore da vida volta']}
+];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const book=r=>String(r).trim().split(/\s+/)[0];
+const chap=r=>{const b=book(r);return b+' '+String(r).trim().slice(b.length).trim().split(/[:–\-,;\s]/)[0]};
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const IDX={};T.forEach(t=>t.s.forEach((s,i)=>{const c=chap(s[0]);(IDX[c]||(IDX[c]=[])).push([t.id,i])}));
+const KEY='estudo-interligado-kja-v1';
+const blank=()=>({done:{},notes:{},last:null,mine:[],cap:{},pace:4,at:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')S=Object.assign(blank(),v)}catch(e){}
+let ref=null,pushing=false,dirty=false,sync='local',noteT=null,view='',pending=null;
+const SYNC={ok:'Salvo na sua conta Claude: abra este mesmo link no outro celular e o progresso aparece lá.',local:'Seu progresso fica salvo neste celular. Para passar para outro aparelho, use o código de backup em Anotações.',wait:'Conectando à sua conta…',err:'Sem conexão agora; o progresso fica salvo neste aparelho e sincroniza depois.'};
+function setSync(s){sync=s;$('#sync').textContent=SYNC[s];const b=$('#sync2');if(b)b.textContent=SYNC[s]}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function persist(){S.at=Date.now();saveLocal();push()}
+function persistSoon(){clearTimeout(noteT);noteT=setTimeout(persist,900)}
+function push(){if(!ref)return;if(pushing){dirty=true;return}pushing=true;
+ref.set({v:JSON.stringify(S),at:S.at}).then(()=>setSync('ok')).catch(e=>setSync(e&&e.code==='invalid_argument'?'local':'err')).finally(()=>{pushing=false;if(dirty){dirty=false;push()}})}
+function safeRender(){const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;render()}
+const done=k=>!!S.done[k];
+const prog=t=>t.s.filter((_,i)=>done(t.id+'|'+i)).length;
+const dots=t=>'<div class="dots" aria-hidden="true">'+t.s.map((_,i)=>(i?'<b></b>':'')+'<i class="'+(done(t.id+'|'+i)?'f':'')+'"></i>').join('')+'</div>';
+const tag=r=>{const n=NM[book(r)];return n?'<span class="tag">'+(n[1]?'Antigo Testamento':'Novo Testamento')+'</span>':''};
+const expand=sg=>{const [b,r]=sg.split(' '),t=NM[b][2];let x=1,y=t;if(r){const q=r.split('-');x=+q[0];y=+(q[1]||q[0])}const o=[];for(let i=x;i<=y;i++)o.push(b+' '+i);return o};
+const weave=st=>{const tot=st.reduce((a,s)=>a+s.length,0),pos=st.map(()=>0),o=[];for(let n=0;n<tot;n++){let best=0,bv=Infinity;st.forEach((s,j)=>{if(pos[j]<s.length){const v=pos[j]/s.length;if(v<bv){bv=v;best=j}}});o.push(st[best][pos[best]++])}return o};
+const SI={},EX=E.map(e=>weave(e.st.map((s,j)=>{const c=s.flatMap(expand);c.forEach(x=>SI[x]=j);return c}))),ALL=EX.flat(),DC={};
+const days=p=>DC[p]||(DC[p]=EX.flatMap((q,e)=>{const r=[];for(let i=0;i<q.length;i+=p)r.push({e,c:q.slice(i,i+p).sort((x,y)=>SI[x]-SI[y])});return r}));
+const capName=c=>{const b=book(c);return (b==='Sl'?'Salmo':NM[b][0])+' '+c.slice(b.length+1)};
+const rd=c=>!!S.cap[c];
+const segName=g=>{const [b,r]=g.split(' ');return NM[b][0]+(r?' '+r.replace('-','–'):'')};
+const eSum=e=>e.st.flat().map(segName).join(' · ');
+const eProg=i=>EX[i].filter(rd).length;
+const bar=(n,t)=>`<div class="bar"><i style="width:${t?(n/t*100).toFixed(1):0}%"></i></div>`;
+const capBtn=(c,full)=>`<button class="cap${rd(c)?' on':''}" data-c="${esc(c)}" aria-pressed="${rd(c)}">${esc(full?capName(c):c)}</button>`;
+function trOf(c){const seen=new Set(),a=(IDX[c]||[]).filter(([x])=>!seen.has(x)&&seen.add(x));return a.length?`<div class="also">${esc(capName(c))} também está na trilha:${a.map(([x,i])=>`<a href="#t-${x}" data-go="s-${i}">${esc(T.find(t=>t.id===x).t)}</a>`).join('')}</div>`:''}
+function livros(){return BOOKS.map((b,i)=>{const t=NM[b][2];let n=0;for(let j=1;j<=t;j++)if(S.cap[b+' '+j])n++;return (i===0?'<h3>Antigo Testamento</h3>':i===39?'<h3>Novo Testamento</h3>':'')+`<div class="bk"><span>${esc(NM[b][0])}</span>${bar(n,t)}<span class="num">${n}/${t}</span></div>`}).join('')}
+function plano(){const p=S.pace||4,D=days(p),n=ALL.filter(rd).length,ti=D.findIndex(d=>d.c.some(c=>!rd(c)));let today;
+if(ti<0)today='<div class="cont"><span class="lbl">Parabéns</span><span class="ct">Você leu a Bíblia inteira</span><p>Todos os 1.189 capítulos estão marcados.</p></div>';
+else{const d=D[ti],e=E[d.e];today=`<div class="cont"><span class="lbl">Leitura de hoje · dia ${ti+1} de ${D.length}</span><span class="ct">${esc(e.t)}</span><a class="cref" href="#e-${d.e+1}">Etapa ${d.e+1} de ${E.length}: ver a etapa e as pontes</a><div class="caps">${d.c.map(c=>capBtn(c,1)).join('')}</div><div class="acts"><button class="btn" data-day="${ti}">Marcar o dia inteiro</button></div>${d.c.map(trOf).join('')}</div>`}
+return `<header class="th"><h2>A Bíblia inteira, interligada</h2><p>Todos os 1.189 capítulos, cada um lido uma vez, em ${E.length} etapas. O Antigo Testamento segue a ordem da história, com os profetas e os salmos no seu tempo, e cada etapa traz um livro do Novo Testamento ligado a ela.</p></header>
+${today}
+<div class="prog"><span class="big">${Math.floor(n/ALL.length*100)}%</span><span>${n} de ${ALL.length} capítulos lidos</span>${bar(n,ALL.length)}</div>
+<h3>Ritmo</h3><div class="seg">${[3,4,5,7].map(x=>`<button class="ghost${x===p?' on':''}" data-pace="${x}" aria-pressed="${x===p}">${x} capítulos/dia · ${days(x).length} dias</button>`).join('')}</div>
+<h2>Etapas</h2><div class="grid">${E.map((e,i)=>`<a class="tcard" href="#e-${i+1}"><span class="lbl">Etapa ${i+1}</span><span class="tt">${esc(e.t)}</span><span class="td">${esc(eSum(e))}</span><span class="tn">${eProg(i)} de ${EX[i].length} capítulos</span>${bar(eProg(i),EX[i].length)}</a>`).join('')}</div>
+<details class="box"><summary>Mapa dos 66 livros</summary>${livros()}</details>`}
+function etapa(i){const e=E[i],D=days(S.pace||4),k='e|'+(i+1),note=S.notes[k]||'';
+return `<a class="back" href="#plano">← Bíblia completa</a><header class="th"><span class="tn">Etapa ${i+1} de ${E.length}</span><h2>${esc(e.t)}</h2><p>${esc(e.d)}</p></header>
+<div class="prog"><span>${eProg(i)} de ${EX[i].length} capítulos lidos</span>${bar(eProg(i),EX[i].length)}</div>
+<p class="mut">${esc(eSum(e))}</p>
+<section class="qs"><h3>Pontes para observar</h3><ul>${e.p.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></section>
+<h3>Dia a dia</h3>${D.map((d,j)=>d.e===i?`<div class="day"><h4>Dia ${j+1}</h4><div class="caps">${d.c.map(c=>capBtn(c,0)).join('')}</div></div>`:'').join('')}
+<h3>Anotações da etapa</h3><textarea data-n="${k}" aria-label="Anotações da etapa" placeholder="Que ligações você percebeu entre o Antigo e o Novo Testamento nesta etapa?">${esc(note)}</textarea>
+${i+1<E.length?`<a class="tcard next" href="#e-${i+2}"><span class="lbl">Próxima etapa</span><span class="tt">${esc(E[i+1].t)}</span></a>`:''}`}
+function acts(k){const note=S.notes[k]||'';return `<div class="acts"><label class="chk"><input type="checkbox" data-t="${esc(k)}"${done(k)?' checked':''}> Já li</label><button class="ghost" data-open="1">${note?'Ver anotação':'Anotar'}</button></div><textarea data-n="${esc(k)}" aria-label="Anotação" placeholder="O que você percebeu? Que ligação viu com o texto anterior?"${note?'':' hidden'}>${esc(note)}</textarea>`}
+function step(k,id,num,r,title,idea,extra){const ok=done(k);
+return `<li class="step${ok?' ok':''}" id="${id}"><button class="node" data-t="${esc(k)}" aria-label="${ok?'Desmarcar leitura':'Marcar como lido'}">${ok?'✓':num}</button><div class="card"><div class="top"><span class="ref">${esc(r)}</span>${tag(r)}</div>${title?'<h3>'+esc(title)+'</h3>':''}${idea?'<p>'+idea+'</p>':''}${extra||''}${acts(k)}</div></li>`}
+function also(r,tid){const seen=new Set(),a=(IDX[chap(r)]||[]).filter(([x])=>x!==tid&&!seen.has(x)&&seen.add(x));
+return a.length?'<div class="also">Também aparece na trilha:'+a.map(([x,i])=>`<a href="#t-${x}" data-go="s-${i}">${esc(T.find(t=>t.id===x).t)}</a>`).join('')+'</div>':''}
+function home(){const all=T.reduce((a,t)=>a+t.s.length,0),d=T.reduce((a,t)=>a+prog(t),0),lt=T.find(t=>t.id===S.last);let c;
+if(lt){let i=lt.s.findIndex((_,i)=>!done(lt.id+'|'+i));const fin=i<0;if(fin)i=0;const s=lt.s[i];
+c=`<a class="cont" href="#t-${lt.id}" data-go="s-${i}"><span class="lbl">${fin?'Trilha concluída. Revisar':'Continuar de onde parou'}</span><span class="ct">${esc(lt.t)}</span><span class="cref">${esc(s[0])} · ${esc(s[1])}</span>${dots(lt)}</a>`}
+else c='<div class="cont"><span class="lbl">Como usar</span><span class="ct">Uma trilha por vez</span><p>Escolha uma trilha, abra sua Bíblia e leia as passagens na ordem indicada. Cada passo explica o que liga aquele texto ao anterior. Marque o que leu e anote o que perceber. Use também as referências da margem da sua Bíblia de Estudo para montar trilhas próprias.</p></div>';
+return `${c}<div class="sum">${d} de ${all} passagens das trilhas estudadas</div>
+<label class="search"><span>Buscar passagem, livro ou tema</span><input id="q" type="search" placeholder="Ex.: Jo 3, Isaías, cordeiro" autocomplete="off"></label><div id="res"></div>
+<h2>Trilhas</h2><div class="grid">${T.map(t=>`<a class="tcard" href="#t-${t.id}"><span class="tt">${esc(t.t)}</span><span class="td">${esc(t.d)}</span><span class="tn">${prog(t)} de ${t.s.length} passagens</span>${dots(t)}</a>`).join('')}</div>`}
+function search(q){const n=norm(q.trim());if(n.length<2)return '';const r=[],hay=(a,b,c)=>norm(a+' '+(NM[book(a)]||[''])[0]+' '+b+' '+c);
+T.forEach(t=>t.s.forEach((s,i)=>{if(hay(s[0],s[1],s[2]).includes(n))r.push(`<a href="#t-${t.id}" data-go="s-${i}"><b>${esc(s[0])}</b> ${esc(s[1])}<small>Trilha: ${esc(t.t)}</small></a>`)}));
+P.forEach((p,i)=>{if((hay(p[0],p[4],p[1])+' '+hay(p[2],'',p[3])).includes(n))r.push(`<a href="#pares" data-go="pp-${i}"><b>${esc(p[0])} → ${esc(p[2])}</b> ${esc(p[4])}<small>Antigo e Novo Testamento</small></a>`)});
+S.mine.forEach(m=>m.s.forEach((s,i)=>{if(hay(s.r,m.name,s.n).includes(n))r.push(`<a href="#m-${esc(m.id)}" data-go="s-${i}"><b>${esc(s.r)}</b><small>Minha trilha: ${esc(m.name)}</small></a>`)}));
+return r.length?r.slice(0,30).join(''):'<p class="mut">Nada encontrado.</p>'}
+function trilha(t){const nx=T[(T.indexOf(t)+1)%T.length];
+return `<a class="back" href="#trilhas">← Todas as trilhas</a><header class="th"><h2>${esc(t.t)}</h2><p>${esc(t.d)}</p><span class="tn">${prog(t)} de ${t.s.length} lidas</span>${dots(t)}</header>
+<ol class="chain">${t.s.map((s,i)=>step(t.id+'|'+i,'s-'+i,i+1,s[0],s[1],esc(s[2]),also(s[0],t.id))).join('')}</ol>
+<section class="qs"><h3>Para refletir</h3><ul>${t.q.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></section>
+<a class="tcard next" href="#t-${nx.id}"><span class="lbl">Próxima trilha</span><span class="tt">${esc(nx.t)}</span></a>`}
+function pares(){return `<header class="th"><h2>Sombra e cumprimento</h2><p>Leia o texto do Antigo Testamento e logo depois o do Novo. Repare como o segundo retoma, cita ou cumpre o primeiro.</p></header>`+
+P.map((p,i)=>{const k='p|'+i;return `<article class="pair-c${done(k)?' ok':''}" id="pp-${i}"><h3>${esc(p[4])}</h3><div class="pair"><div><span class="ref">${esc(p[0])}</span><p>${esc(p[1])}</p></div><span class="arrow" aria-hidden="true">→</span><div><span class="ref">${esc(p[2])}</span><p>${esc(p[3])}</p></div></div>${acts(k)}</article>`}).join('')}
+function minhas(){return `<header class="th"><h2>Minhas trilhas</h2><p>Monte suas próprias cadeias de leitura, por exemplo seguindo as referências da margem da sua Bíblia de Estudo.</p></header>
+<form id="newm" class="row"><input id="mname" aria-label="Nome da trilha" placeholder="Nome da trilha (ex.: Promessas de Deus)" maxlength="80" required><button class="btn">Criar</button></form>
+${S.mine.length?'<div class="grid">'+S.mine.map(m=>`<a class="tcard" href="#m-${esc(m.id)}"><span class="tt">${esc(m.name)}</span><span class="tn">${m.s.length} passagens</span></a>`).join('')+'</div>':'<p class="mut empty">Você ainda não criou nenhuma trilha.</p>'}`}
+function mine1(m){return `<a class="back" href="#minhas">← Minhas trilhas</a><header class="th"><h2>${esc(m.name)}</h2></header>
+${m.s.length?'<ol class="chain">'+m.s.map((s,i)=>step('m|'+m.id+'|'+s.id,'s-'+i,i+1,s.r,'',esc(s.n).replace(/\n/g,'<br>'),also(s.r,null)+`<div class="acts"><button class="ghost" data-up="${i}"${i?'':' disabled'}>Subir</button><button class="ghost" data-del="${esc(s.id)}">Remover</button></div>`)).join('')+'</ol>':'<p class="mut empty">Adicione a primeira passagem abaixo.</p>'}
+<form id="adds" class="addf"><h3>Adicionar passagem</h3><input id="aref" aria-label="Referência" placeholder="Referência (ex.: Rm 8:28)" maxlength="40" required><textarea id="anote" aria-label="Por que este texto" placeholder="Por que este texto entra na trilha? Como liga ao anterior?"></textarea><button class="btn">Adicionar à trilha</button></form>
+<button class="ghost danger" data-delm="1">Excluir esta trilha</button>`}
+function where(k){const p=k.split('|');
+if(p[0]==='e'){const e=E[+p[1]-1];return e&&['Etapa '+p[1],e.t,'#e-'+p[1],'']}
+if(p[0]==='p'){const x=P[+p[1]];return x&&[x[0]+' → '+x[2],'Antigo e Novo Testamento','#pares','pp-'+p[1]]}
+if(p[0]==='m'){const m=S.mine.find(x=>x.id===p[1]),i=m?m.s.findIndex(s=>s.id===p[2]):-1;return i>=0&&[m.s[i].r,'Minha trilha: '+m.name,'#m-'+m.id,'s-'+i]}
+const t=T.find(x=>x.id===p[0]),s=t&&t.s[+p[1]];return s&&[s[0],'Trilha: '+t.t,'#t-'+t.id,'s-'+p[1]]}
+const code=()=>{try{return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return ''}};
+function notas(){const l=Object.keys(S.notes).map(k=>[k,where(k)]).filter(x=>x[1]&&S.notes[x[0]].trim());
+return `<header class="th"><h2>Anotações</h2><p>Tudo o que você escreveu, reunido num lugar só.</p></header>
+${l.length?l.map(([k,w])=>`<div class="card note"><a href="${esc(w[2])}" data-go="${esc(w[3])}"><span class="ref">${esc(w[0])}</span><span class="tag"> ${esc(w[1])}</span></a><pre>${esc(S.notes[k])}</pre></div>`).join(''):'<p class="mut empty">Nenhuma anotação ainda. Toque em Anotar em qualquer passagem.</p>'}
+<section class="box"><h3>Backup e outro celular</h3><p id="sync2">${SYNC[sync]}</p><p class="mut">Copie o código abaixo, envie para você mesmo (WhatsApp ou e-mail) e cole no outro aparelho, em Restaurar. Faça isso de vez em quando, como cópia de segurança.</p>
+<textarea id="bk" readonly aria-label="Código de backup">${esc(code())}</textarea><div class="acts"><button class="btn" data-copy="1">Copiar código</button><span id="cmsg" class="msg"></span></div>
+<h3>Restaurar</h3><textarea id="rs" aria-label="Colar código" placeholder="Cole aqui o código de backup"></textarea><div class="acts"><button class="ghost" data-restore="1">Restaurar</button><span id="rmsg" class="msg"></span></div>
+<h3>Recomeçar</h3><button class="ghost danger" style="margin-top:4px" data-reset="1">Apagar progresso e anotações</button></section>`}
+const curMine=()=>S.mine.find(x=>x.id===location.hash.slice(3));
+function render(){const h=location.hash.slice(1)||'plano';
+document.querySelectorAll('nav a').forEach(a=>{const n=a.getAttribute('href').slice(1);a.classList.toggle('on',n===h||(n==='plano'&&h.startsWith('e-'))||(n==='trilhas'&&h.startsWith('t-'))||(n==='minhas'&&h.startsWith('m-')))});
+let html;if(h.startsWith('e-')){const i=+h.slice(2)-1;html=E[i]?etapa(i):plano()}
+else if(h.startsWith('t-')){const t=T.find(x=>x.id===h.slice(2));html=t?trilha(t):home()}
+else if(h.startsWith('m-')){const m=curMine();html=m?mine1(m):minhas()}
+else html=({plano,trilhas:home,pares,minhas,notas}[h]||plano)();
+app.innerHTML=html;
+if(h!==view){view=h;if(pending){const el=document.getElementById(pending);el?el.scrollIntoView({block:'center'}):scrollTo(0,0);pending=null}else scrollTo(0,0)}}
+function toggle(k){if(S.done[k])delete S.done[k];else S.done[k]=1;persist();render()}
+function armed(b,txt){if(b.dataset.arm)return true;b.dataset.arm=1;b.textContent=txt;return false}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('t-')){const id=h.slice(2);if(T.some(t=>t.id===id)&&S.last!==id){S.last=id;persist()}}render()});
+app.addEventListener('click',e=>{const g=e.target.closest('[data-go]');
+if(g){pending=g.dataset.go;if(g.getAttribute('href')===(location.hash||'#plano')){e.preventDefault();const el=document.getElementById(pending);el&&el.scrollIntoView({block:'center'});pending=null}return}
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.classList.contains('node'))return toggle(d.t);
+if(d.c){if(S.cap[d.c])delete S.cap[d.c];else S.cap[d.c]=1;persist();render();return}
+if(d.day){const dd=days(S.pace||4)[+d.day];if(dd){dd.c.forEach(c=>S.cap[c]=1);persist();render()}return}
+if(d.pace){S.pace=+d.pace;persist();render();return}
+if(d.open){const ta=b.closest('.card,.pair-c').querySelector('textarea[data-n]');ta.hidden=false;ta.focus();return}
+if(d.up){const m=curMine(),i=+d.up;if(m&&i>0){[m.s[i-1],m.s[i]]=[m.s[i],m.s[i-1]];persist();render()}return}
+if(d.del){const m=curMine();if(m&&armed(b,'Confirmar')){m.s=m.s.filter(s=>s.id!==d.del);persist();render()}return}
+if(d.delm){const m=curMine();if(m&&armed(b,'Toque de novo para excluir')){S.mine=S.mine.filter(x=>x!==m);persist();location.hash='minhas'}return}
+if(d.copy){const t=$('#bk'),c=$('#cmsg');navigator.clipboard.writeText(t.value).then(()=>{c.textContent='Copiado.'}).catch(()=>{t.select();c.textContent='Toque e segure no texto para copiar.'});return}
+if(d.restore){const v=$('#rs').value.trim(),m=$('#rmsg');let o=null;try{o=JSON.parse(v.startsWith('{')?v:decodeURIComponent(escape(atob(v))))}catch(x){}
+if(!o||typeof o!=='object'||!(o.done||o.cap)){m.textContent='Código inválido.';return}S=Object.assign(blank(),o);persist();render();const n=$('#rmsg');if(n)n.textContent='Progresso restaurado.';return}
+if(d.reset){if(armed(b,'Toque de novo para apagar tudo')){S=blank();persist();render()}}});
+app.addEventListener('change',e=>{if(e.target.matches('input[data-t]'))toggle(e.target.dataset.t)});
+app.addEventListener('input',e=>{const t=e.target;
+if(t.matches('textarea[data-n]')){const k=t.dataset.n;if(t.value.trim())S.notes[k]=t.value;else delete S.notes[k];persistSoon()}
+else if(t.id==='q')$('#res').innerHTML=search(t.value)});
+app.addEventListener('submit',e=>{e.preventDefault();
+if(e.target.id==='newm'){const n=$('#mname').value.trim();if(!n)return;const id='m'+Date.now().toString(36);S.mine.push({id,name:n,s:[]});persist();location.hash='m-'+id}
+if(e.target.id==='adds'){const m=curMine(),r=$('#aref').value.trim();if(!m||!r)return;m.s.push({id:Date.now().toString(36),r,n:$('#anote').value.trim()});persist();render();const f=$('#adds');f&&f.scrollIntoView({block:'center'})}});
+setSync('local');render();
+(async()=>{try{const c=window.claude;if(!c||typeof c.use!=='function')return;setSync('wait');
+const [db,u]=await Promise.all([c.use('db'),c.use('user')]);const id=u?await u.id():null;
+if(!db||!id){setSync('local');return}
+ref=db.doc('data/users/'+id+'/estudo');let first=true;
+const to=setTimeout(()=>{if(sync==='wait')setSync('err')},10000);
+const unsub=ref.onSnapshot(snap=>{const cache=snap.metadata&&snap.metadata.fromCache,d=snap.exists?snap.data():null;
+if(d&&typeof d.v==='string'&&+d.at>S.at){try{S=Object.assign(blank(),JSON.parse(d.v));S.at=+d.at;saveLocal();safeRender()}catch(x){}}
+if(!cache){clearTimeout(to);if(first){first=false;if((!d||+d.at<S.at)&&S.at>0)push();else setSync('ok')}}
+},e=>{clearTimeout(to);setSync(e&&e.code==='unavailable'?'err':'local')});
+}catch(e){setSync('local')}})();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
+</body>
+</html>
